@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HR Paysage – Entretien de jardins et espaces verts</title>
+<meta name="claude:search" content="Maquette de site vitrine pour HR Paysage, une entreprise d’entretien de jardins et d’espaces verts. On y trouve les prestations (tonte, élagage, taille de haies), la zone d’intervention et un formulaire de demande de devis. Style sobre vert et rouge, proche d’un site d’artisan paysagiste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1EFEC; --surface:#FFFFFF; --ink:#26301F; --muted:#5C6652;
+  --green:#5F8A34; --green-d:#2F4A22; --red:#D9453F; --line:#D9D6D0;
+  --on-green:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161B13; --surface:#1F271A; --ink:#ECEBE6; --muted:#A9B29F;
+    --green:#8DBB5B; --green-d:#8DBB5B; --red:#F2706A; --line:#334029;
+    --on-green:#14200C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161B13; --surface:#1F271A; --ink:#ECEBE6; --muted:#A9B29F;
+  --green:#8DBB5B; --green-d:#8DBB5B; --red:#F2706A; --line:#334029;
+  --on-green:#14200C; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--green-d)}
+.logo b{color:var(--red)}
+nav{display:flex;gap:1.2rem;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;gap:2rem;padding:2.5rem 0 3.5rem;align-items:center}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.02;margin:0 0 1.2rem;color:var(--green-d);letter-spacing:-.01em}
+.hero p{max-width:34rem;color:var(--muted);margin:0 0 1.6rem;font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;border-radius:.4rem;font-weight:600;text-decoration:none;border:2px solid var(--green);background:var(--green);color:var(--on-green);cursor:pointer;font:inherit;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--red)}
+.leaves{width:min(100%,22rem);justify-self:center}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.7rem,5vw,2.4rem);margin:0 0 1.5rem;line-height:1.1}
+.svc{display:grid;gap:1rem}
+.svc article{background:var(--surface);padding:1.4rem 1.4rem 1.4rem 1.6rem;border-left:6px solid var(--green)}
+.svc article:nth-child(2){border-left-color:var(--red)}
+.svc h3{font-family:Fraunces,Georgia,serif;margin:0 0 .4rem;font-size:1.35rem}
+.svc p{margin:0;color:var(--muted)}
+.two{display:grid;gap:2rem}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+ul.clean li::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.7rem;background:var(--green);border-radius:0 80% 0 80%}
+form{display:grid;gap:.9rem;background:var(--surface);padding:1.4rem}
+label{display:grid;gap:.3rem;font-weight:500;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:.35rem;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:6rem;resize:vertical}
+#ok{display:none;color:var(--green-d);font-weight:600;margin:0}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.gal figure{margin:0}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--green-d));color:var(--on-green);border-radius:.3rem;overflow:hidden}
+.gal figure:nth-child(3n+2) .ph{background:linear-gradient(135deg,var(--red),var(--green-d))}
+.ph svg{width:34%;opacity:.75}
+.gal figcaption{font-size:.9rem;color:var(--muted);padding-top:.4rem}
+@media (min-width:52rem){.gal{grid-template-columns:repeat(3,1fr)}}
+.boss{display:grid;gap:1.5rem;align-items:center}
+.avatar{width:8rem;height:8rem;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-d));color:var(--on-green);display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:700;font-size:2.6rem}
+.boss blockquote{margin:1rem 0 0;padding-left:1rem;border-left:4px solid var(--red);font-family:Fraunces,Georgia,serif;font-size:1.2rem;line-height:1.4}
+@media (min-width:52rem){.boss{grid-template-columns:auto 1fr;gap:2.5rem}}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--green-d);text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:1.4rem}
+#avis{margin-top:1.2rem;display:grid;gap:1rem}
+#avis[hidden]{display:none}
+.cm{background:var(--surface);padding:1rem 1.2rem;border-left:4px solid var(--green)}
+.cm strong{font-family:Fraunces,Georgia,serif}
+.cm p{margin:.3rem 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1.8rem 0 2.5rem;color:var(--muted);font-size:.95rem}
+.todo{font-size:.85rem;color:var(--red)}
+@media (min-width:52rem){
+  .hero{grid-template-columns:1.3fr 1fr}
+  .svc{grid-template-columns:repeat(3,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .leaves .branch{stroke-dasharray:140;stroke-dashoffset:140;animation:grow 1.6s ease-out .2s forwards}
+}
+@keyframes grow{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#haut">H<b>R</b> Paysage</a>
+    <nav aria-label="Navigation principale"><a href="#prestations">Prestations</a><a href="#realisations">Réalisations</a><a href="#patron">Le patron</a><a href="#devis">Devis</a></nav>
+  </header>
+
+  <main id="haut">
+    <div class="hero">
+      <div>
+        <h1>Un jardin soigné, toute l’année.</h1>
+        <p>Tonte, élagage, taille de haies : HR Paysage entretient vos espaces verts avec le bon matériel, au bon moment.</p>
+        <div class="btns">
+          <a class="btn" href="#devis">Demander un devis</a>
+          <a class="btn alt" href="#prestations">Voir les prestations</a>
+        </div>
+      </div>
+      <svg class="leaves" viewBox="0 0 320 300" role="img" aria-label="Deux feuilles stylisées">
+        <path d="M60 110 C60 40 150 20 200 70 C250 20 330 60 270 140 C240 185 130 190 60 110Z" fill="var(--surface)"/>
+        <path d="M20 200 C20 130 110 110 160 160 C210 110 290 150 230 230 C200 275 90 280 20 200Z" fill="var(--surface)" opacity=".85"/>
+        <g stroke="var(--green)" stroke-width="6" stroke-linecap="round" fill="none">
+          <path class="branch" d="M10 100 H200"/>
+          <path class="branch" d="M140 100 L170 70 M140 100 L175 120 M100 100 L125 78"/>
+          <path class="branch" d="M0 200 H210"/>
+          <path class="branch" d="M150 200 L182 168 M150 200 L185 225 M105 200 L130 178"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="prestations">
+      <h2>Ce que nous faisons</h2>
+      <div class="svc">
+        <article><h3>Tonte et pelouse</h3><p>Tonte régulière ou ponctuelle, finitions soignées, évacuation des déchets verts.</p></article>
+        <article><h3>Élagage et abattage</h3><p>Taille des arbres, coupe de branches dangereuses, tronçonnage et dessouchage.</p></article>
+        <article><h3>Haies et débroussaillage</h3><p>Taille de haies, remise en état de terrains, entretien des talus.</p></article>
+      </div>
+    </section>
+
+    <section id="realisations">
+      <h2>Nos réalisations</h2>
+      <div class="gal">
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Taille de haie – avant/après</figcaption></figure>
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Élagage d’un chêne</figcaption></figure>
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Tonte d’une pelouse</figcaption></figure>
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Débroussaillage d’un terrain</figcaption></figure>
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Abattage et dessouchage</figcaption></figure>
+        <figure><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></div><figcaption>Entretien annuel d’un jardin</figcaption></figure>
+      </div>
+      <button class="linkbtn" id="tg" type="button" aria-expanded="false" aria-controls="avis">Voir les commentaires des clients</button>
+      <div id="avis" hidden>
+        <div id="list" style="display:grid;gap:.8rem">
+          <div class="cm"><strong>Mme Lambert</strong><p>Haie taillée au cordeau et jardin propre en fin de journée. Je recommande.</p></div>
+          <div class="cm"><strong>M. Dupuis</strong><p>Élagage d’un vieux tilleul fait en toute sécurité, devis respecté.</p></div>
+          <div class="cm"><strong>Copropriété Les Acacias</strong><p>Passage régulier, travail sérieux et ponctuel.</p></div>
+        </div>
+        <form id="cf" onsubmit="return false">
+          <label>Votre nom<input id="cn" type="text" autocomplete="name"></label>
+          <label>Votre commentaire<textarea id="ct"></textarea></label>
+          <button class="btn" id="cb" type="button">Publier le commentaire</button>
+        </form>
+        <p class="todo">[Avis d’exemple. En maquette, un commentaire ajouté reste visible seulement jusqu’au rechargement de la page.]</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="two">
+        <div>
+          <h2>Pourquoi nous confier votre jardin</h2>
+          <ul class="clean">
+            <li>Matériel professionnel adapté à chaque chantier</li>
+            <li>Devis clair avant toute intervention</li>
+            <li>Particuliers, copropriétés et professionnels</li>
+            <li>Chantier laissé propre après passage</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Zone d’intervention</h2>
+          <p>Nous intervenons autour de <span class="todo">[ville ou département à compléter]</span>. Écrivez-nous pour savoir si votre adresse est couverte.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="patron">
+      <div class="boss">
+        <div class="avatar" role="img" aria-label="Portrait à venir">HR</div>
+        <div>
+          <h2>Hugo Renard, fondateur</h2>
+          <p>Hugo a grandi entre les haies et le potager de ses grands-parents. Après une formation en aménagement paysager, il a passé dix ans chez des paysagistes de la région, avant de créer HR Paysage avec une idée simple : un jardin bien entretenu change le quotidien de ceux qui y vivent.</p>
+          <p>Aujourd’hui, il intervient lui-même sur la plupart des chantiers, de la tonte à l’élagage, avec un matériel qu’il entretient comme ses outils de précision.</p>
+          <blockquote>Je ne repars jamais d’un chantier sans avoir tout ramassé.</blockquote>
+          <p><strong>Parler directement au patron :</strong><br><a href="tel:+33600000000">06 00 00 00 00</a><br><a href="mailto:hugo@hr-paysage.example">hugo@hr-paysage.example</a></p>
+          <p><a class="btn alt" href="https://www.linkedin.com/" target="_blank" rel="noopener">Voir son profil LinkedIn</a></p>
+          <p class="todo">[Texte d’exemple inventé : à remplacer par la vraie présentation]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="devis">
+      <div class="two">
+        <div>
+          <h2>Demandez votre devis</h2>
+          <p>Décrivez votre besoin en quelques lignes. Nous vous répondons avec une proposition chiffrée.</p>
+          <p>Préférez parler à quelqu’un ? Appelez Hugo au <a href="tel:+33600000000">06 00 00 00 00</a> ou écrivez à <a href="mailto:hugo@hr-paysage.example">hugo@hr-paysage.example</a>.</p>
+          <p class="todo">[Téléphone et e-mail d’exemple : à remplacer]</p>
+        </div>
+        <form id="f" onsubmit="return false">
+          <label>Nom<input type="text" autocomplete="name"></label>
+          <label>Téléphone ou e-mail<input type="text" autocomplete="tel"></label>
+          <label>Prestation
+            <select><option>Tonte et pelouse</option><option>Élagage et abattage</option><option>Haies et débroussaillage</option><option>Autre</option></select>
+          </label>
+          <label>Votre besoin<textarea></textarea></label>
+          <button class="btn" type="button" onclick="document.getElementById('ok').style.display='block'">Envoyer la demande</button>
+          <p id="ok" role="status">Merci, votre demande est notée (maquette : rien n’est envoyé).</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© HR Paysage · Maquette</footer>
+</div>
+<script>
+var tg=document.getElementById('tg'),av=document.getElementById('avis');
+tg.addEventListener('click',function(){var o=av.hidden;av.hidden=!o;tg.setAttribute('aria-expanded',String(o));tg.textContent=o?'Masquer les commentaires':'Voir les commentaires des clients';});
+document.getElementById('cb').addEventListener('click',function(){var n=document.getElementById('cn'),t=document.getElementById('ct');if(!t.value.trim())return;var d=document.createElement('div');d.className='cm';var b=document.createElement('strong');b.textContent=n.value.trim()||'Anonyme';var p=document.createElement('p');p.textContent=t.value.trim();d.appendChild(b);d.appendChild(p);document.getElementById('list').appendChild(d);n.value='';t.value='';});
+</script>
+</body>
+</html>
